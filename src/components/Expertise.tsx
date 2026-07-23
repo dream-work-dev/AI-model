@@ -3,6 +3,26 @@
 import { useEffect, useState } from "react";
 import { expertiseCategories } from "@/data/portfolio";
 
+function SkillIcon({ name, logo }: { name: string; logo?: string }) {
+  const [failed, setFailed] = useState(false);
+
+  if (!logo || failed) {
+    return (
+      <div className="skill-placeholder" aria-hidden="true">
+        {name.charAt(0)}
+      </div>
+    );
+  }
+
+  return (
+    <img
+      src={`/images/logos/${logo}.svg`}
+      alt=""
+      onError={() => setFailed(true)}
+    />
+  );
+}
+
 export default function Expertise() {
   const [activeTab, setActiveTab] = useState(0);
   const [visibleFrames, setVisibleFrames] = useState<number[]>([]);
@@ -53,13 +73,7 @@ export default function Expertise() {
                       : ""
                   }`}
                 >
-                  {skill.logo ? (
-                    <img src={`/images/logos/${skill.logo}.svg`} alt="" />
-                  ) : (
-                    <div className="skill-placeholder" aria-hidden="true">
-                      {skill.name.charAt(0)}
-                    </div>
-                  )}
+                  <SkillIcon name={skill.name} logo={skill.logo} />
                   <span>{skill.name}</span>
                 </div>
               ))}

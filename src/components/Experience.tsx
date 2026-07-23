@@ -26,13 +26,6 @@ export default function Experience() {
                 <li key={achievement}>{achievement}</li>
               ))}
             </ul>
-            <div className="experience-tech">
-              {job.technologies.map((tech) => (
-                <span key={tech} className="badge">
-                  {tech}
-                </span>
-              ))}
-            </div>
           </article>
         ))}
       </div>
